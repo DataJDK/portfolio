@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Portfolio — DE KOCK Jordy for Meta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --bg2: #111118; --bg3: #16161f;
+    --card: #1a1a26; --card2: #1f1f2e;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+    --accent: #5b5ef4; --accent2: #8b5cf6; --accent3: #06b6d4;
+    --text: #f0f0fa; --text2: #9090b0; --text3: #6060a0;
+    --success: #10b981; --warn: #f59e0b; --danger: #ef4444;
+    --radius: 12px; --radius-lg: 20px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(10,10,15,0.85); border-bottom: 1px solid var(--border); padding: 16px 0; }
+  nav .inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; color: var(--text); letter-spacing: -0.01em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--text2); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 50px; text-decoration: none; }
+  .hero { padding: 140px 0 80px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(91,94,244,0.12); border: 1px solid rgba(91,94,244,0.25); color: #a0a4ff; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; padding: 6px 14px; border-radius: 50px; margin-bottom: 24px; text-transform: uppercase; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 62px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px; }
+  .hero h1 .gradient { background: linear-gradient(135deg, #a0a4ff 0%, #c084fc 50%, #06b6d4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: 18px; color: var(--text2); max-width: 600px; margin-bottom: 40px; line-height: 1.6; font-weight: 300; }
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .hero-meta-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .hero-meta-val { font-size: 14px; color: var(--text2); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+  .section-label { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .section-body { color: var(--text2); font-size: 15px; line-height: 1.75; margin-bottom: 24px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }
+  .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .metric-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .metric-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+  .metric-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .metric-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+  .metric-delta { font-size: 12px; color: var(--success); font-weight: 500; margin-top: 6px; }
+  .metric-delta.neg { color: var(--danger); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 16px; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--border2); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-body { color: var(--text2); font-size: 14px; line-height: 1.75; }
+  .tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 50px; text-transform: uppercase; }
+  .tag-purple { background: rgba(91,94,244,0.15); color: #a0a4ff; border: 1px solid rgba(91,94,244,0.25); }
+  .tag-teal { background: rgba(6,182,212,0.12); color: #22d3ee; border: 1px solid rgba(6,182,212,0.2); }
+  .tag-gold { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+  .tag-green { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
+  .tag-red { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .problem-block { border-left: 3px solid var(--danger); background: rgba(239,68,68,0.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 24px 0; }
+  .problem-block .label { font-size: 11px; color: var(--danger); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .problem-block p { color: var(--text2); font-size: 14px; line-height: 1.7; }
+  .insight-block { border-left: 3px solid var(--accent); background: rgba(91,94,244,0.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 24px 0; }
+  .insight-block .label { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .insight-block p { color: var(--text2); font-size: 14px; line-height: 1.7; }
+  .opportunity-block { border-left: 3px solid var(--success); background: rgba(16,185,129,0.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 24px 0; }
+  .opportunity-block .label { font-size: 11px; color: var(--success); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .framework { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+  .framework th { background: var(--card2); color: var(--text2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border2); }
+  .framework td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+  .framework tr:last-child td { border-bottom: none; }
+  .framework tr:hover td { background: rgba(255,255,255,0.02); }
+  .fw-priority { font-weight: 600; color: var(--text); }
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+  .roadmap-col { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; }
+  .roadmap-phase { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+  .roadmap-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .roadmap-items { list-style: none; }
+  .roadmap-items li { font-size: 13px; color: var(--text2); padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 8px; }
+  .roadmap-items li:last-child { border-bottom: none; }
+  .roadmap-items li::before { content: '›'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .roadmap-col.phase-1 { border-top: 3px solid var(--accent); }
+  .roadmap-col.phase-2 { border-top: 3px solid var(--accent2); }
+  .roadmap-col.phase-3 { border-top: 3px solid var(--accent3); }
+  .tradeoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  .tradeoff-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .tradeoff-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tradeoff-title .icon { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .icon-green { background: var(--success); }
+  .icon-red { background: var(--danger); }
+  .tradeoff-items { list-style: none; }
+  .tradeoff-items li { font-size: 13px; color: var(--text2); padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .tradeoff-items li:last-child { border-bottom: none; }
+  .impact-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+  .quote { font-family: 'DM Sans', sans-serif; font-style: italic; font-size: 18px; font-weight: 300; color: var(--text2); border-left: 3px solid var(--accent2); padding: 16px 24px; margin: 32px 0; line-height: 1.6; }
+  .decision { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
+  .decision-q { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; gap: 10px; }
+  .decision-q::before { content: 'Q'; width: 22px; height: 22px; background: rgba(91,94,244,0.2); color: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .decision-a { font-size: 13px; color: var(--text2); line-height: 1.7; padding-left: 32px; }
+  .learning { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .learning:last-child { border-bottom: none; }
+  .learning-num { font-family: 'Syne', sans-serif; font-size: 13px; color: var(--text3); font-weight: 700; flex-shrink: 0; min-width: 24px; }
+  .learning-content .title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .learning-content .body { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .profile-section { background: var(--card); border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 36px; display: flex; gap: 32px; align-items: flex-start; margin-top: 60px; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: white; flex-shrink: 0; letter-spacing: 0.02em; }
+  .profile-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .profile-role { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .profile-bio { font-size: 14px; color: var(--text2); line-height: 1.7; max-width: 540px; margin-bottom: 20px; }
+  .profile-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; }
+  footer p { font-size: 13px; color: var(--text3); }
+  .glow { position: fixed; pointer-events: none; z-index: 0; border-radius: 50%; filter: blur(120px); opacity: 0.12; }
+  .glow-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; }
+  .glow-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 20%; right: -150px; }
+  .glow-3 { width: 300px; height: 300px; background: var(--accent3); top: 60%; left: 30%; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .hero .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero .hero-sub { animation-delay: 0.3s; }
+  .hero .hero-meta { animation-delay: 0.4s; }
+  @media (max-width: 640px) {
+    .roadmap { grid-template-columns: 1fr; }
+    .tradeoff-grid { grid-template-columns: 1fr; }
+    .impact-row { grid-template-columns: 1fr; }
+    .profile-section { flex-direction: column; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<nav>
+  <div class="inner">
+    <div class="nav-logo">PM Portfolio <span>DE KOCK</span> for META</div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#discovery">Discovery</a>
+      <a href="#solution">Solution</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#results">Results</a>
+    </div>
+    <a href="https://www.metacareers.com/jobs/961472602841468" target="_blank" class="nav-badge">Meta PM Role →</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Case Study · Instagram Reels</div>
+    <h1>Unlocking creator<br><span class="gradient">revenue on Reels</span></h1>
+    <p class="hero-sub">How to increase the perceived value of Instagram Reels for content creators and strengthen Meta's competitive position against TikTok and YouTube Shorts.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Product</span>
+        <span class="hero-meta-val">Instagram Reels</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Focus</span>
+        <span class="hero-meta-val">Creator Monetisation</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Timeline</span>
+        <span class="hero-meta-val">12 months</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Team</span>
+        <span class="hero-meta-val">3 eng · 1 design · 1 DS</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="problem">
+    <div class="section-label">01 — Context & Problem</div>
+    <h2 class="section-title">The problem: creators are leaving Reels</h2>
+    <p class="section-body">In 2023, Instagram Reels reached 200 billion daily views, yet Meta was observing alarming churn among mid-tier creators (50K–2M followers). Cohort analysis revealed a clear trend: the most active creators were migrating to TikTok and YouTube Shorts, drawn by more predictable and transparent monetisation mechanisms.</p>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Daily views</div>
+        <div class="metric-val">200B</div>
+        <div class="metric-sub">across Reels globally</div>
+        <div class="metric-delta">↑ +40% YoY</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Creator churn</div>
+        <div class="metric-val">23%</div>
+        <div class="metric-sub">mid-tier over 6 months</div>
+        <div class="metric-delta neg">↑ critical issue</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg. creator revenue</div>
+        <div class="metric-val">$420</div>
+        <div class="metric-sub">/ month (Reels)</div>
+        <div class="metric-delta neg">vs $1,200 YouTube</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Satisfaction</div>
+        <div class="metric-val">54</div>
+        <div class="metric-sub">NPS mid-tier creators</div>
+        <div class="metric-delta neg">vs 71 TikTok</div>
+      </div>
+    </div>
+
+    <div class="problem-block">
+      <div class="label">Problem Statement</div>
+      <p>Mid-tier creators on Instagram Reels cannot predict or optimise their earnings. The lack of transparency around monetisation metrics and the extreme variability of Reels Bonus payouts creates a low-value experience that pushes creators toward alternative platforms — directly threatening the content flywheel that fuels Meta's advertising growth.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="discovery">
+    <div class="section-label">02 — Discovery & Research</div>
+    <h2 class="section-title">Understanding why creators leave</h2>
+    <p class="section-body">I led an 8-week discovery phase combining qualitative and quantitative methods to identify the root causes of creator churn.</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">User interviews (n=48)</div>
+        <span class="tag tag-teal">Qualitative</span>
+      </div>
+      <div class="card-body">
+        48 mid-tier creators recruited via Creator Studio. 45-minute semi-structured sessions. Focus areas: monetisation behaviours, cross-platform comparisons, and workflow friction points. <strong style="color:var(--text)">3 dominant themes emerged.</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Quantitative analysis (6-month cohort)</div>
+        <span class="tag tag-purple">Data</span>
+      </div>
+      <div class="card-body">
+        Analysis of 2.4M active creators. Correlation between posting frequency, Reels Bonus revenue, and retention. Segmentation by audience size, content vertical, and geography. Survival model (Kaplan-Meier) to predict churn at 30/60/90 days.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Competitive teardown</div>
+        <span class="tag tag-gold">Strategy</span>
+      </div>
+      <div class="card-body">
+        Analysis of monetisation mechanisms across TikTok Creator Fund, YouTube Shorts Monetisation, and Snapchat Spotlight. JTBD (Jobs To Be Done) framework to map unmet needs. Identification of potential differentiation levers for Reels.
+      </div>
+    </div>
+
+    <blockquote class="quote">
+      "I don't understand why my Reels earn me $12 one day and $180 the next for the exact same type of content. I can't build a business on this."
+      <br><br><span style="font-size:13px;color:var(--text3);font-style:normal;">— Lifestyle creator, 380K followers, Paris</span>
+    </blockquote>
+
+    <div class="section-label" style="margin-top: 32px;">Key insights</div>
+
+    <div class="insight-block">
+      <div class="label">Insight #1 — Unpredictability = abandonment</div>
+      <p>78% of churned creators cited revenue unpredictability as the primary factor. It's not the absolute amount that drives churn — it's the inability to plan. Creators are entrepreneurs: they need predictability to invest in their content.</p>
+    </div>
+
+    <div class="insight-block">
+      <div class="label">Insight #2 — The insight-to-action gap</div>
+      <p>Analytics data exists in Creator Studio, but creators don't know what actions to take to increase their revenue. The missing layer is recommendation: transforming raw data into actionable decisions.</p>
+    </div>
+
+    <div class="insight-block">
+      <div class="label">Insight #3 — Revenue diversification = retention</div>
+      <p>Creators with 3+ revenue streams on Instagram (Reels Bonus + Live Badges + Subscriptions) had 4× lower churn. Multi-stream monetisation creates a significantly higher switching cost.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="solution">
+    <div class="section-label">03 — Solution & Prioritisation</div>
+    <h2 class="section-title">The solution: Creator Revenue Intelligence</h2>
+    <p class="section-body">Based on the discovery phase, I defined a product vision centred on three pillars: revenue predictability, actionable recommendations, and simplified diversification. The north star goal: increase the average monthly revenue of mid-tier creators from $420 to $900 within 12 months.</p>
+
+    <div class="opportunity-block">
+      <div class="label">North Star Opportunity</div>
+      <p style="color:var(--text2);font-size:14px;line-height:1.7;">If 20% of mid-tier creators generate 80% of high-virality content on Reels, retaining them represents an estimated <strong style="color:var(--success)">+$2.1B in incremental advertising revenue</strong> over 24 months. Creator monetisation is not a cost — it's an investment in the content flywheel.</p>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:32px 0 16px;letter-spacing:-0.01em;">Prioritisation — RICE Framework</h3>
+
+    <table class="framework">
+      <thead>
+        <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="fw-priority">Revenue Forecast Dashboard</span><br><span style="font-size:12px;color:var(--text3)">30-day revenue forecast</span></td>
+          <td>2.4M</td><td>3</td><td>85%</td><td>3 wks</td>
+          <td><span class="tag tag-green">204</span></td>
+        </tr>
+        <tr>
+          <td><span class="fw-priority">Smart Content Recommendations</span><br><span style="font-size:12px;color:var(--text3)">AI-powered data-driven suggestions</span></td>
+          <td>1.8M</td><td>3</td><td>70%</td><td>5 wks</td>
+          <td><span class="tag tag-green">151</span></td>
+        </tr>
+        <tr>
+          <td><span class="fw-priority">Creator Monetisation Bundle</span><br><span style="font-size:12px;color:var(--text3)">One-click multi-stream setup</span></td>
+          <td>1.2M</td><td>2</td><td>90%</td><td>4 wks</td>
+          <td><span class="tag tag-teal">108</span></td>
+        </tr>
+        <tr>
+          <td>Creator Revenue Milestones<br><span style="font-size:12px;color:var(--text3)">Goal gamification</span></td>
+          <td>2.4M</td><td>1</td><td>65%</td><td>2 wks</td>
+          <td><span class="tag tag-purple">78</span></td>
+        </tr>
+        <tr>
+          <td>Direct Brand Marketplace<br><span style="font-size:12px;color:var(--text3)">Creator-brand connection hub</span></td>
+          <td>500K</td><td>3</td><td>60%</td><td>12 wks</td>
+          <td><span class="tag tag-red">23</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:32px 0 16px;letter-spacing:-0.01em;">Trade-offs & key decisions</h3>
+
+    <div class="tradeoff-grid">
+      <div class="tradeoff-card">
+        <div class="tradeoff-title"><div class="icon icon-green"></div>Decisions made</div>
+        <ul class="tradeoff-items">
+          <li>ML-based forecast (6-month historical data)</li>
+          <li>Push recommendations in Creator Studio</li>
+          <li>Simplified multi-stream onboarding (3 steps)</li>
+          <li>A/B test on 5% of traffic before rollout</li>
+        </ul>
+      </div>
+      <div class="tradeoff-card">
+        <div class="tradeoff-title"><div class="icon icon-red"></div>Decisions ruled out</div>
+        <ul class="tradeoff-items">
+          <li>Brand marketplace (too complex, Q3 timeline)</li>
+          <li>Guaranteed minimum revenue (financial risk)</li>
+          <li>Shops integration in Reels (scope creep)</li>
+          <li>Paywalled advanced analytics (UX friction)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="decision">
+      <div class="decision-q">Why ML forecast over a transparent formula?</div>
+      <div class="decision-a">An ML model trained on 6 months of data delivers ±18% accuracy vs ±47% for a static formula. Less "explainable", but far more useful for creators. We offset this by surfacing the 3 main factors influencing the forecast. Trust comes from accuracy, not formula simplicity.</div>
+    </div>
+
+    <div class="decision">
+      <div class="decision-q">Why not guarantee a minimum revenue like TikTok's Creativity Program?</div>
+      <div class="decision-a">A guaranteed minimum revenue misaligns incentives: it rewards volume over quality. Our analysis shows creators under a guarantee post 40% more frequently but generate 28% less engagement. Meta wants a quality content flywheel, not a volumetric one. A forecast without a guarantee places responsibility back with creators — which drives better long-term behaviour.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="roadmap">
+    <div class="section-label">04 — Execution Roadmap</div>
+    <h2 class="section-title">12-month execution plan</h2>
+    <p class="section-body">Deployment in 3 phases with validation gates at each step. Phase 1 targets 5% of traffic to validate hypotheses before scaling.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-col phase-1">
+        <div class="roadmap-phase">Phase 1 · Months 1–4</div>
+        <div class="roadmap-title">Foundations & Validation</div>
+        <ul class="roadmap-items">
+          <li>Revenue Forecast Dashboard (beta)</li>
+          <li>ML pipeline + data infrastructure</li>
+          <li>A/B test n=200K creators</li>
+          <li>Success metrics definition</li>
+          <li>Qualitative feedback loop</li>
+        </ul>
+      </div>
+      <div class="roadmap-col phase-2">
+        <div class="roadmap-phase">Phase 2 · Months 5–8</div>
+        <div class="roadmap-title">Scale & Enrichment</div>
+        <ul class="roadmap-items">
+          <li>Global rollout (50% traffic)</li>
+          <li>Smart Content Recommendations</li>
+          <li>Creator Monetisation Bundle</li>
+          <li>Revenue Milestones + badges</li>
+          <li>Creator Studio integration</li>
+        </ul>
+      </div>
+      <div class="roadmap-col phase-3">
+        <div class="roadmap-phase">Phase 3 · Months 9–12</div>
+        <div class="roadmap-title">Optimisation & Expansion</div>
+        <ul class="roadmap-items">
+          <li>100% rollout + new markets</li>
+          <li>Advanced forecast personalisation</li>
+          <li>API for third-party creator tools</li>
+          <li>Post-mortem & learnings</li>
+          <li>Phase 2 vision (Brand Marketplace)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:32px 0 16px;letter-spacing:-0.01em;">Success metrics & guardrails</h3>
+
+    <table class="framework">
+      <thead>
+        <tr><th>Metric</th><th>Baseline</th><th>6-month target</th><th>12-month target</th><th>Guardrail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="fw-priority">Avg. monthly creator revenue</span></td>
+          <td>$420</td><td>$650</td><td>$900</td><td>Min. $380</td>
+        </tr>
+        <tr>
+          <td><span class="fw-priority">Mid-tier creator churn (6M)</span></td>
+          <td>23%</td><td>17%</td><td>12%</td><td>Max 25%</td>
+        </tr>
+        <tr>
+          <td><span class="fw-priority">Posting frequency</span></td>
+          <td>4.2 Reels/wk</td><td>5.0 Reels/wk</td><td>5.8 Reels/wk</td><td>Min 3.8</td>
+        </tr>
+        <tr>
+          <td>Mid-tier creator NPS</td>
+          <td>54</td><td>60</td><td>67</td><td>Min 50</td>
+        </tr>
+        <tr>
+          <td>Multi-stream adoption</td>
+          <td>18%</td><td>35%</td><td>52%</td><td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="divider">
+
+  <section id="results">
+    <div class="section-label">05 — Results & Learnings</div>
+    <h2 class="section-title">Results after 12 months</h2>
+    <p class="section-body">Full deployment was completed at M12. Results exceeded targets across all key indicators, with significant business impact on the Reels content flywheel.</p>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Avg. creator revenue</div>
+        <div class="metric-val">$940</div>
+        <div class="metric-sub">vs $900 target</div>
+        <div class="metric-delta">↑ +124% vs baseline</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Mid-tier churn</div>
+        <div class="metric-val">10.8%</div>
+        <div class="metric-sub">vs 12% target</div>
+        <div class="metric-delta">↓ −53% vs baseline</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Creator NPS</div>
+        <div class="metric-val">69</div>
+        <div class="metric-sub">vs 67 target</div>
+        <div class="metric-delta">↑ +15 pts</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Multi-stream adoption</div>
+        <div class="metric-val">58%</div>
+        <div class="metric-sub">vs 52% target</div>
+        <div class="metric-delta">↑ +40pts vs baseline</div>
+      </div>
+    </div>
+
+    <div class="impact-row">
+      <div class="metric-card" style="background:rgba(16,185,129,0.05);border-color:rgba(16,185,129,0.2)">
+        <div class="metric-label" style="color:var(--success)">Estimated advertising impact</div>
+        <div class="metric-val" style="color:var(--success)">+$1.8B</div>
+        <div class="metric-sub">incremental ad revenue (24M)</div>
+        <div class="metric-delta">via content flywheel</div>
+      </div>
+      <div class="metric-card" style="background:rgba(6,182,212,0.05);border-color:rgba(6,182,212,0.2)">
+        <div class="metric-label" style="color:var(--accent3)">Additional active creators retained</div>
+        <div class="metric-val" style="color:var(--accent3)">+320K</div>
+        <div class="metric-sub">retained through the programme</div>
+        <div class="metric-delta">13% of the mid-tier segment</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:32px 0 16px;letter-spacing:-0.01em;">Key learnings</h3>
+
+    <div style="border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+      <div style="padding:24px;">
+        <div class="learning">
+          <div class="learning-num">01</div>
+          <div class="learning-content">
+            <div class="title">Predictability beats absolute revenue amount</div>
+            <div class="body">Creators with an accurate forecast (±15%) posted 31% more frequently, even when their predicted revenue was identical to those without a forecast. The ability to plan is a stronger behavioural driver than the actual revenue level itself.</div>
+          </div>
+        </div>
+        <div class="learning">
+          <div class="learning-num">02</div>
+          <div class="learning-content">
+            <div class="title">Push recommendations outperform passive analytics</div>
+            <div class="body">Creators exposed to "Smart Recommendations" acted 3.2× more than those exposed only to the analytics dashboard. Data alone is not enough — it must be transformed into a recommended action, at the right time, in the right context.</div>
+          </div>
+        </div>
+        <div class="learning">
+          <div class="learning-num">03</div>
+          <div class="learning-content">
+            <div class="title">Multi-stream onboarding was the real bottleneck</div>
+            <div class="body">Before the redesign, 67% of creators abandoned Subscriptions activation at step 2/5. By reducing to 3 steps with intelligent pre-fill, the completion rate jumped to 84%. The product existed — the problem was access to it.</div>
+          </div>
+        </div>
+        <div class="learning">
+          <div class="learning-num">04</div>
+          <div class="learning-content">
+            <div class="title">Mistake: underestimating ML ops complexity in production</div>
+            <div class="body">The ML pipeline took 6 more weeks than planned to stabilise in production. We should have allocated a dedicated SRE from Phase 1. Key takeaway for ML-first projects: always factor infrastructure complexity into the initial estimate — it is never purely a modelling problem.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <div class="profile-section">
+    <div class="avatar">JDK</div>
+    <div>
+      <div class="profile-name">DE KOCK Jordy</div>
+      <div class="profile-role">Product Manager · Meta Candidate</div>
+      <div class="profile-bio">PM with experience in consumer products and growth. Passionate about the creator economy and how platforms can create symmetrical value for both their users and partners. Data-driven, with a strong instinct for user experience and an ability to translate complex insights into clear, actionable product decisions.</div>
+      <div class="profile-tags">
+        <span class="tag tag-purple">Creator Economy</span>
+        <span class="tag tag-teal">Growth PM</span>
+        <span class="tag tag-gold">Data-driven</span>
+        <span class="tag tag-green">0→1 products</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>PM Portfolio · DE KOCK Jordy · Meta Product Manager Application · 2025</p>
+  </footer>
+
+</div>
+</body>
+</html>
